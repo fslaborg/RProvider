@@ -9,9 +9,13 @@ module internal RExprWrapper =
 
     open RProvider.Abstractions
 
-    let toRBridge (ex: RExpr) : RBridge.SymbolicExpression = { ptr = (RExpr.unwrap ex).ptr }
+    let toRBridge (ex: RExpr) : RBridge.SymbolicExpression =
+        SymbolicExpression.Borrow((RExpr.unwrap ex).ptr,Singletons.engine.Value.engineId)
 
-    let toRProvider (ex: RBridge.SymbolicExpression) : RExpr = RExpr.wrap { ptr = ex.ptr }
+    let toRProvider (ex: RBridge.SymbolicExpression) : RExpr = RExpr.wrap {
+        ptr = ex.Handle
+        dispose = fun () -> (ex :> System.IDisposable).Dispose()
+    }
 
 /// Types representing common R types, and
 /// functions for working with them.

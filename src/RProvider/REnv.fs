@@ -16,10 +16,9 @@ module REnv =
     /// the environment.
     let loadRDataFile (fileName: string) =
         let env = Environment.createEmpty Singletons.engine.Value
-        let envSexp: RBridge.SymbolicExpression = { ptr = env.Pointer }
         let argsByName =
             [ "file" , box fileName
-              "envir", box envSexp ]
+              "envir", box env.Sexp ]
         RInterop.callFuncByName
             env
             "base"
