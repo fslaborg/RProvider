@@ -59,8 +59,7 @@ type IRInteropRuntime =
 
     static member globalEnvironment() : RExpr =
         LogFile.logf "globalEnvironment"
-        let env = RInterop.globalEnvironment ()
-        env.Sexp |> RExprWrapper.toRProvider
+        Singletons.globalEnv.Value.Sexp |> RExprWrapper.toRProvider
 
     static member loadRDataFile(fileName: string) : RProvider.Abstractions.RData =
         LogFile.logf "loadRDataFile"

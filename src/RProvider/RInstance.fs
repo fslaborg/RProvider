@@ -30,3 +30,5 @@ module Singletons =
                 | Some res -> RInterop.initialiseAt res rBridge
                 | None -> failwith "Error: could not locate an R install"
             )
+
+    let internal globalEnv = lazy (Extensions.Environment.globalEnv engine.Value)
