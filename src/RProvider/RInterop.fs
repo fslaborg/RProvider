@@ -8,6 +8,8 @@ open RProvider.Common
 open RProvider.Common.Serialisation
 open RProvider.Runtime
 open RProvider
+open DisposeOps
+
 
 /// [omit]
 /// The layer that the type provider accesses to
@@ -37,19 +39,19 @@ module RInterop =
             LogFile.logf "Failed to get packages from R: %s" e
             Array.empty
         | Ok v ->
-            match v with
+            v |>> function
             | CharacterVector Singletons.engine.Value v ->
-                try
-                    v
-                    |> Extract.extractStringArray Singletons.engine.Value
-                    |> Array.choose id
-                finally (v :> System.IDisposable).Dispose()
+                v
+                |>> Extract.extractStringArray Singletons.engine.Value
+                |> Array.choose id
             | _ -> failwith "Unexpected result getting packages"
+
+    open DisposeOps
 
     /// Get the description for a particular package from R.
     let getPackageDescription packageName : string =
         Evaluate.eval Singletons.globalEnv.Value (sprintf "packageDescription(\"%s\")$Description" packageName)
-        |> Result.bind (SymbolicExpression.tryGetValue >> ofOption "[Could not extract package description]")
+        |>>! (SymbolicExpression.tryGetValue >> ofOption "[Could not extract package description]")
         |> Result.defaultValue "[Could not get package description from R]"
 
     /// Read a package's metadata to extract descriptions
@@ -57,7 +59,7 @@ module RInterop =
     let getFunctionDescriptions packageName : (string * string) array =
         let evalStringArray expr : Result<string [], string> =
             Evaluate.eval Singletons.globalEnv.Value expr
-            |> Result.bind (SymbolicExpression.tryGetValue >> ofOption "Could not extract to string array")
+            |>>! (SymbolicExpression.tryGetValue >> ofOption "Could not extract to string array")
 
         result {
             do! Evaluate.exec Singletons.globalEnv.Value $"rds <- readRDS(system.file('Meta', 'Rd.rds', package = '{packageName}'))"
@@ -123,12 +125,12 @@ module RInterop =
 
         let names = 
             Call.callFuncByName Convert.toR Singletons.globalEnv.Value "base" "getNamespaceExports" [] [| pkgNs |]
-            |> Result.map (Extract.extractStringArray Singletons.engine.Value >> Array.choose id)
+            |>>= (Extract.extractStringArray Singletons.engine.Value >> Array.choose id)
             |> Result.defaultValue [||]
 
         let lazyData =
             Evaluate.eval Singletons.globalEnv.Value (sprintf "ls(loadNamespace(\"%s\")$.__NAMESPACE__.$lazydata)" packageName)
-            |> Result.map (Extract.extractStringArray Singletons.engine.Value >> Array.choose id)
+            |>>= (Extract.extractStringArray Singletons.engine.Value >> Array.choose id)
             |> Result.defaultValue [||]
 
         names
@@ -137,10 +139,12 @@ module RInterop =
                 match Environment.tryGetValue Singletons.engine.Value pkgNs name with
                 | None -> None
                 | Some sexp ->
-                    let forced = Promise.force Singletons.engine.Value sexp
+                    use forced = Promise.force Singletons.engine.Value sexp
                     let info = bindingInfo forced
                     Some(name, serializeRValue info))
         |> Array.append (lazyData |> Array.map(fun l -> l, serializeRValue RValue.Value))
+
+    let globalEnvironment () = Singletons.globalEnv.Value
 
     /// Given an R environment scope, call a function given the
     /// named and unnamed arguments.

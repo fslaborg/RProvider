@@ -18,6 +18,12 @@ module internal DisposeOps =
         | Error e -> Error e
         | Ok x -> try Ok(f x) finally x.Dispose()
 
+    /// Dispose forward pipe for binding a result.
+    let inline (|>>!) (res: Result<'a, 'err>) (f: 'a -> Result<'b,'err>) : Result<'b, 'err> when 'a :> System.IDisposable =
+        match res with
+        | Error e -> Error e
+        | Ok x -> try f x finally x.Dispose()
+
 
 /// Determines symbol names to apply for new bindings
 /// in R, and handles execution using the RProvider singletons.

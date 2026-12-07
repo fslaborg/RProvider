@@ -199,4 +199,25 @@ When using RProvider, you may use R from one or many threads. However, the under
 As can be seen, the results are identical.
 
 **Important**. Although *pure* functions return identical results, impure functions will not. The internal R instance is sharing it's environment, so you may cross contaminate.
+
+## Memory management
+
+The R bridge on which RProvider is based implements safe handles, meaning that any RProvider `RExpr` that becomes unreachable will eventually be collected by both the .NET GC and ultimately the R garbage collector.
+
+However, `RExpr` also implements IDisposable so that you have more control over memory if required. Any function that returns an RExpr can be bound using `use` rather than `let`, so that it is released to R's GC immediately when out of scope:
 *)
+
+let ex1 = [ 1. .. 100. ] |> R.c
+
+use ex2 = [ 1. .. 100. ] |> R.c
+
+(**
+Similarly, you may also cause intermeidate pipe results to be immediately disposed by using the included disposing pipe operator (|>>):
+*)
+
+open RProvider.Operators
+
+let ex3 =
+    [ 1. .. 100. ]
+    |> R.c
+    |>> R.mean

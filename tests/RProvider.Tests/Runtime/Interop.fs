@@ -20,7 +20,6 @@ let interop =
 
         testCase "Get package description works for 'base'" <| fun _ ->
             let desc = RInterop.getPackageDescription "base"
-            printfn "%s" desc
             Expect.isNotEmpty desc "Base package description was empty"
             Expect.equal desc "Base R functions." "Base description was not as expected"
 

@@ -28,4 +28,8 @@ module Operators =
     /// to set a parameter: [ "someparam" => 2 ]
     let (=>) (key: string) (value: 'a) = key, box value
 
-    
+    let (|>>) = DisposeOps.(|>>)
+
+    let (|>>=) = DisposeOps.(|>>=)
+
+    let (|>>!) = DisposeOps.(|>>!)

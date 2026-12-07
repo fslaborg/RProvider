@@ -4,6 +4,7 @@ open RBridge
 open RBridge.Extensions
 open RBridge.Extensions.ActivePatterns
 open RProvider.Runtime
+open DisposeOps
 
 /// Adds functions to the Symbolic Expression module,
 /// which cover semantic operations and have the R engine
@@ -78,7 +79,7 @@ module SymbolicExpression =
         match SymbolicExpression.tryGetAttribute sexp "class" Singletons.engine.Value with
         | None -> [||]
         | Some attrs ->
-            match attrs with
+            attrs |>> function
             | CharacterVector Singletons.engine.Value v -> v |> Extract.extractStringArray Singletons.engine.Value |> Array.map (Option.defaultValue "NA")
             | _ -> [||]
 
