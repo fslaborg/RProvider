@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en" data-root="https://fslab.org/RProvider/">
+<head>
+    <meta charset="UTF-8">
+    <meta content="IE=edge" http-equiv="X-UA-Compatible">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="BlueMountain Capital;FsLab" name="author">
+    <!-- Opengraph properties (https://ogp.me/) -->
+    <meta property="og:site_name" content="RProvider">
+    <meta property="og:title" content="Quickstart: stats" />
+    <meta property="og:url" content="https://fslab.org/RProvider/quickstart-base.html">
+    <meta property="og:type" content="website" />
+    <!-- Twitter cards (https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/summary-card-with-large-image) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="https://fslab.org/RProvider/">
+    <meta name="twitter:title" content="Quickstart: stats">
+    
+    <title>Quickstart: stats | RProvider</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fslab.org/RProvider/img/favicon.ico" rel="icon" sizes="32x32" type="image/png"/>
+    <script type="application/javascript" src="https://fslab.org/RProvider/content/fsdocs-theme-set-dark.js"></script>
+    <script type="application/javascript" src="https://fslab.org/RProvider/content/fsdocs-details-set-expanded.js"></script>
+    <link href="https://fslab.org/RProvider/content/fsdocs-default.css" rel="stylesheet" type="text/css"/>
+    <link href="https://fslab.org/RProvider/content/fsdocs-theme.css" rel="stylesheet" type="text/css"/>
+    
+    
+</head>
+<body class="content">
+<header>
+    <div class="start">
+        <div id="menu-toggle">
+            <iconify-icon class="icon closed" height="22" icon="eva:menu-fill" width="22"></iconify-icon>
+            <iconify-icon class="icon open" height="22" icon="mi:close" width="22"></iconify-icon>
+            <input type="checkbox" name="mobile-menu" />
+            <ul class="menu">
+                <li class="nav-header">Links</li>
+                <li class="license-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/fslaborg/RProvider/blob/master/LICENSE.md">License</a>
+                </li>
+                <li class="release-notes-menu-item builtin-menu-item nav-item"><a class="nav-link"
+                                        href="https://github.com/fslaborg/RProvider/blob/master/RELEASE_NOTES.md">Release
+                    Notes</a></li>
+                <li class="repository-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/fslaborg/RProvider/">Source
+                    Repository</a></li>
+                <li class="nav-header ">
+  Overview
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="https://fslab.org/RProvider/whatwhy.html">
+    Whats and Whys
+
+  </a>
+</li>             
+<li class="nav-header active">
+  Getting Started
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="https://fslab.org/RProvider/installation.html">
+    Installing
+  </a>
+</li>             
+<li class="nav-item active">
+  <a class="nav-link" href="https://fslab.org/RProvider/quickstart-base.html">
+    Quickstart: stats
+  </a>
+</li>             
+<li class="nav-header ">
+  Core Concepts
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="https://fslab.org/RProvider/expressions.html">
+    R Expressions
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="https://fslab.org/RProvider/semantic-types.html">
+    R Semantic Types
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="https://fslab.org/RProvider/passing-data.html">
+    Passing Data into R functions from F#
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="https://fslab.org/RProvider/operators.html">
+    Operators
+
+  </a>
+</li>             
+<li class="nav-header ">
+  Guides
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="https://fslab.org/RProvider/reading-rdata.html">
+    Reading and writing R data files
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="https://fslab.org/RProvider/plots.html">
+    Plots and graphics
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="https://fslab.org/RProvider/packages.html">
+    R Packages and Environments
+  </a>
+</li>             
+<li class="nav-header ">
+  Advanced
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="https://fslab.org/RProvider/devnotes.html">
+    Developer notes
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="https://fslab.org/RProvider/diagnostics.html">
+    Diagnostics and debugging
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="https://fslab.org/RProvider/internals.html">
+    How does it work?
+
+  </a>
+</li>
+                <li class="nav-header">
+  API Reference
+</li>             
+<li class="nav-item">
+  <a class="nav-link" href="https://fslab.org/RProvider/reference/index.html">
+    All Namespaces
+  </a>
+</li>
+            </ul>
+        </div>
+        <a href="https://fslab.org/RProvider/">
+            <img alt="Logo" src="https://fslab.org/RProvider/img/logo.png">
+            <strong>RProvider</strong>
+        </a>
+    </div>
+    <div class="end">
+        <a href="https://github.com/fslaborg/RProvider/" target="_blank">
+            <iconify-icon icon="uil:github" width="26" height="26"></iconify-icon>
+        </a>
+        <iconify-icon id="search-btn" icon="carbon:search" class="search" width="24" height="24"></iconify-icon>
+        <fsdocs-theme-toggle></fsdocs-theme-toggle>
+    </div>
+</header>
+<aside id="fsdocs-main-menu">
+    <ul class="menu">
+        <li class="nav-header">Links</li>
+        <li class="license-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/fslaborg/RProvider/blob/master/LICENSE.md">License</a>
+        </li>
+        <li class="release-notes-menu-item builtin-menu-item nav-item"><a class="nav-link"
+                                href="https://github.com/fslaborg/RProvider/blob/master/RELEASE_NOTES.md">Release
+            Notes</a></li>
+        <li class="repository-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/fslaborg/RProvider/">Source
+            Repository</a></li>
+        <li class="nav-header ">
+  Overview
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="https://fslab.org/RProvider/whatwhy.html">
+    Whats and Whys
+
+  </a>
+</li>             
+<li class="nav-header active">
+  Getting Started
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="https://fslab.org/RProvider/installation.html">
+    Installing
+  </a>
+</li>             
+<li class="nav-item active">
+  <a class="nav-link" href="https://fslab.org/RProvider/quickstart-base.html">
+    Quickstart: stats
+  </a>
+</li>             
+<li class="nav-header ">
+  Core Concepts
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="https://fslab.org/RProvider/expressions.html">
+    R Expressions
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="https://fslab.org/RProvider/semantic-types.html">
+    R Semantic Types
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="https://fslab.org/RProvider/passing-data.html">
+    Passing Data into R functions from F#
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="https://fslab.org/RProvider/operators.html">
+    Operators
+
+  </a>
+</li>             
+<li class="nav-header ">
+  Guides
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="https://fslab.org/RProvider/reading-rdata.html">
+    Reading and writing R data files
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="https://fslab.org/RProvider/plots.html">
+    Plots and graphics
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="https://fslab.org/RProvider/packages.html">
+    R Packages and Environments
+  </a>
+</li>             
+<li class="nav-header ">
+  Advanced
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="https://fslab.org/RProvider/devnotes.html">
+    Developer notes
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="https://fslab.org/RProvider/diagnostics.html">
+    Diagnostics and debugging
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="https://fslab.org/RProvider/internals.html">
+    How does it work?
+
+  </a>
+</li>
+        <li class="nav-header">
+  API Reference
+</li>             
+<li class="nav-item">
+  <a class="nav-link" href="https://fslab.org/RProvider/reference/index.html">
+    All Namespaces
+  </a>
+</li>
+    </ul>
+</aside>
+<main>
+    <div id="content">
+        
+<h1><a name="Quickstart-Using-Statistical-Packages" class="anchor" href="#Quickstart-Using-Statistical-Packages">Quickstart: Using Statistical Packages</a></h1>
+<p>A strong R community has contributed over 20,000 packages to CRAN,
+R's central package registry. The F# R Type Provider enables you to
+use every single one of them from within the F# environment.</p>
+<p>Using RRrovider, you can orchestrate R workflows and manipulate R data,
+pass in F# values, and extract R values back to F#.</p>
+<p>For this example, we simply demonstrate some basic RProvider concepts
+using the built-in <code>stats</code> package.</p>
+<h2><a name="Example-Linear-Regression" class="anchor" href="#Example-Linear-Regression">Example: Linear Regression</a></h2>
+<p>Let's perform a simple linear regression from the F# interactive,
+using the R.lm function.</p>
+<p>Once you have referenced RProvider's nuget package in your script,
+library, or app, you can reference the required libraries and packages this way:</p>
+<pre class="fssnip highlighted"><code lang="fsharp"><span class="k">open</span> <span data-fsdocs-tip="fs1" data-fsdocs-tip-unique="1" class="id">RProvider</span>
+<span class="k">open</span> <span data-fsdocs-tip="fs1" data-fsdocs-tip-unique="2" class="id">RProvider</span><span class="pn">.</span><span data-fsdocs-tip="fs2" data-fsdocs-tip-unique="3" class="m">Operators</span>
+
+<span class="k">open</span> <span data-fsdocs-tip="fs1" data-fsdocs-tip-unique="4" class="id">RProvider</span><span class="pn">.</span><span data-fsdocs-tip="fs3" data-fsdocs-tip-unique="5" class="id">graphics</span>
+<span class="k">open</span> <span data-fsdocs-tip="fs1" data-fsdocs-tip-unique="6" class="id">RProvider</span><span class="pn">.</span><span data-fsdocs-tip="fs4" data-fsdocs-tip-unique="7" class="id">stats</span>
+</code></pre>
+<p>Once the libraries and packages have been loaded,
+Imagine that our true model is</p>
+<p>Y = 5.0 + 3.0 * X1 - 2.0 * X2 + noise</p>
+<p>Let's generate a fake dataset using F# that follows this model:</p>
+<pre class="fssnip highlighted"><code lang="fsharp"><span class="c">// Random number generator</span>
+<span class="k">let</span> <span data-fsdocs-tip="fs5" data-fsdocs-tip-unique="8" class="id">rng</span> <span class="o">=</span> <span data-fsdocs-tip="fs6" data-fsdocs-tip-unique="9" class="id">System</span><span class="pn">.</span><span data-fsdocs-tip="fs7" data-fsdocs-tip-unique="10" class="id">Random</span><span class="pn">(</span><span class="pn">)</span>
+<span class="k">let</span> <span data-fsdocs-tip="fs8" data-fsdocs-tip-unique="11" class="fn">rand</span> <span class="pn">(</span><span class="pn">)</span> <span class="o">=</span> <span data-fsdocs-tip="fs5" data-fsdocs-tip-unique="12" class="id">rng</span><span class="pn">.</span><span data-fsdocs-tip="fs9" data-fsdocs-tip-unique="13" class="id">NextDouble</span><span class="pn">(</span><span class="pn">)</span>
+
+<span class="c">// Generate fake X1 and X2 </span>
+<span class="k">let</span> <span data-fsdocs-tip="fs10" data-fsdocs-tip-unique="14" class="id">X1s</span> <span class="o">=</span> <span class="pn">[</span> <span class="k">for</span> <span data-fsdocs-tip="fs11" data-fsdocs-tip-unique="15" class="fn">i</span> <span class="k">in</span> <span class="n">0</span> <span class="o">..</span> <span class="n">9</span> <span class="k">-&gt;</span> <span class="n">10.</span> <span class="o">*</span> <span data-fsdocs-tip="fs8" data-fsdocs-tip-unique="16" class="fn">rand</span> <span class="pn">(</span><span class="pn">)</span> <span class="pn">]</span>
+<span class="k">let</span> <span data-fsdocs-tip="fs12" data-fsdocs-tip-unique="17" class="id">X2s</span> <span class="o">=</span> <span class="pn">[</span> <span class="k">for</span> <span data-fsdocs-tip="fs11" data-fsdocs-tip-unique="18" class="fn">i</span> <span class="k">in</span> <span class="n">0</span> <span class="o">..</span> <span class="n">9</span> <span class="k">-&gt;</span> <span class="n">5.</span> <span class="o">*</span> <span data-fsdocs-tip="fs8" data-fsdocs-tip-unique="19" class="fn">rand</span> <span class="pn">(</span><span class="pn">)</span> <span class="pn">]</span>
+
+<span class="c">// Build Ys, following the &quot;true&quot; model</span>
+<span class="k">let</span> <span data-fsdocs-tip="fs13" data-fsdocs-tip-unique="20" class="id">Ys</span> <span class="o">=</span> <span class="pn">[</span> <span class="k">for</span> <span data-fsdocs-tip="fs11" data-fsdocs-tip-unique="21" class="fn">i</span> <span class="k">in</span> <span class="n">0</span> <span class="o">..</span> <span class="n">9</span> <span class="k">-&gt;</span> <span class="n">5.</span> <span class="o">+</span> <span class="n">3.</span> <span class="o">*</span> <span data-fsdocs-tip="fs10" data-fsdocs-tip-unique="22" class="id">X1s</span><span class="pn">.</span><span class="pn">[</span><span data-fsdocs-tip="fs11" data-fsdocs-tip-unique="23" class="fn">i</span><span class="pn">]</span> <span class="o">-</span> <span class="n">2.</span> <span class="o">*</span> <span data-fsdocs-tip="fs12" data-fsdocs-tip-unique="24" class="id">X2s</span><span class="pn">.</span><span class="pn">[</span><span data-fsdocs-tip="fs11" data-fsdocs-tip-unique="25" class="fn">i</span><span class="pn">]</span> <span class="o">+</span> <span data-fsdocs-tip="fs8" data-fsdocs-tip-unique="26" class="fn">rand</span> <span class="pn">(</span><span class="pn">)</span> <span class="pn">]</span>
+</code></pre>
+<p>Using linear regression on this dataset, we should be able to
+estimate the coefficients 5.0, 3.0 and -2.0, with some imprecision
+due to the "noise" part.</p>
+<p>Let's first put our dataset into a R dataframe; this allows us
+to name our vectors, and use these names in R formulas afterwards:</p>
+<pre class="fssnip highlighted"><code lang="fsharp"><span class="k">let</span> <span data-fsdocs-tip="fs14" data-fsdocs-tip-unique="27" class="d">dataset</span> <span class="o">=</span> <span class="pn">[</span> 
+    <span class="s">&quot;Y&quot;</span> <span class="o">=&gt;</span> <span data-fsdocs-tip="fs13" data-fsdocs-tip-unique="28" class="id">Ys</span>
+    <span class="s">&quot;X1&quot;</span> <span class="o">=&gt;</span> <span data-fsdocs-tip="fs10" data-fsdocs-tip-unique="29" class="id">X1s</span>
+    <span class="s">&quot;X2&quot;</span> <span class="o">=&gt;</span> <span data-fsdocs-tip="fs12" data-fsdocs-tip-unique="30" class="id">X2s</span> <span class="pn">]</span> <span class="o">|&gt;</span> <span data-fsdocs-tip="fs15" data-fsdocs-tip-unique="31" class="rt">R</span><span class="pn">.</span><span data-fsdocs-tip="fs16" data-fsdocs-tip-unique="32" class="id">data_frame</span>
+</code></pre>
+<p>We can now use R to perform a linear regression.
+We call the <a href="http://stat.ethz.ch/R-manual/R-patched/library/stats/html/lm.html">R.lm function</a>,
+passing it the formula we want to estimate.
+(See the <a href="http://stat.ethz.ch/R-manual/R-patched/library/stats/html/formula.html">R manual on formulas</a>
+for more on their somewhat esoteric construction)</p>
+<pre class="fssnip highlighted"><code lang="fsharp"><span class="k">let</span> <span data-fsdocs-tip="fs17" data-fsdocs-tip-unique="33" class="d">result</span> <span class="o">=</span> <span data-fsdocs-tip="fs18" data-fsdocs-tip-unique="34" class="rt">R</span><span class="pn">.</span><span data-fsdocs-tip="fs19" data-fsdocs-tip-unique="35" class="id">lm</span><span class="pn">(</span><span class="fn">formula</span> <span class="o">=</span> <span class="s">&quot;Y~X1+X2&quot;</span><span class="pn">,</span> <span class="fn">data</span> <span class="o">=</span> <span data-fsdocs-tip="fs14" data-fsdocs-tip-unique="36" class="d">dataset</span><span class="pn">)</span>
+</code></pre>
+<h2><a name="Extracting-Results-from-R-to-F" class="anchor" href="#Extracting-Results-from-R-to-F">Extracting Results from R to F#</a></h2>
+<p>The result we get back from R is a R Expression.
+The R Type Provider tries as much as possible to keep data
+as R Expressions, rather than converting back-and-forth
+between F# and R types. It limits translations
+between the 2 languages, which has performance benefits,
+and simplifies composing R operations. On the other hand,
+we need to extract the results from the R expression
+into F# types.</p>
+<p>The <a href="http://stat.ethz.ch/R-manual/R-patched/library/stats/html/lm.html">R docs for lm</a>
+describes what R.lm returns: a R List. We can now retrieve each element,
+accessing it by name (as defined in the documentation).
+For instance, let's retrieve the coefficients and residuals,
+which are both R vectors containg floats:</p>
+<pre class="fssnip highlighted"><code lang="fsharp"><span class="k">let</span> <span data-fsdocs-tip="fs20" data-fsdocs-tip-unique="37" class="id">coefficients</span> <span class="o">=</span> <span data-fsdocs-tip="fs17" data-fsdocs-tip-unique="38" class="d">result</span><span class="o">?</span><span data-fsdocs-tip="fs20" data-fsdocs-tip-unique="39" class="id">coefficients</span><span class="pn">.</span><span class="id">AsVector</span><span class="pn">(</span><span class="pn">)</span><span class="pn">.</span><span class="id">AsReal</span><span class="pn">(</span><span class="pn">)</span>
+<span class="k">let</span> <span data-fsdocs-tip="fs21" data-fsdocs-tip-unique="40" class="id">residuals</span> <span class="o">=</span> <span data-fsdocs-tip="fs17" data-fsdocs-tip-unique="41" class="d">result</span><span class="o">?</span><span data-fsdocs-tip="fs21" data-fsdocs-tip-unique="42" class="id">residuals</span><span class="pn">.</span><span class="id">AsVector</span><span class="pn">(</span><span class="pn">)</span><span class="pn">.</span><span class="id">AsReal</span><span class="pn">(</span><span class="pn">)</span>
+</code></pre>
+<p>We can also produce summary statistics about our model,
+like R^2, which measures goodness-of-fit - close to 0
+indicates a very poor fit, and close to 1 a good fit.
+See <a href="http://stat.ethz.ch/R-manual/R-patched/library/stats/html/summary.lm.html">R docs for the details on Summary</a>.</p>
+<pre class="fssnip highlighted"><code lang="fsharp"><span class="k">let</span> <span data-fsdocs-tip="fs22" data-fsdocs-tip-unique="43" class="d">summary</span> <span class="o">=</span> <span data-fsdocs-tip="fs15" data-fsdocs-tip-unique="44" class="rt">R</span><span class="pn">.</span><span data-fsdocs-tip="fs23" data-fsdocs-tip-unique="45" class="id">summary</span> <span data-fsdocs-tip="fs17" data-fsdocs-tip-unique="46" class="d">result</span>
+
+<span data-fsdocs-tip="fs22" data-fsdocs-tip-unique="47" class="d">summary</span><span class="o">?</span><span class="id">``r.squared``</span><span class="pn">.</span><span class="id">AsScalar</span><span class="pn">(</span><span class="pn">)</span>
+</code></pre>
+<table class="pre"><tr><td><pre><code>NumericS
+  { Sexp = { Ptr = RBridge.RSafeHandle
+           EngineId = 53127871-a737-4295-a022-19b2db279f90 } }</code></pre></td></tr></table>
+<p>Finally, we can directly pass results, which is a R expression,
+to R.plot, to produce some fancy charts describing our model:</p>
+<pre class="fssnip highlighted"><code lang="fsharp"><span data-fsdocs-tip="fs24" data-fsdocs-tip-unique="48" class="m">Graphics</span><span class="pn">.</span><span data-fsdocs-tip="fs25" data-fsdocs-tip-unique="49" class="id">svg</span> <span class="n">8</span> <span class="n">4</span> <span class="pn">(</span><span class="k">fun</span> <span class="id">_</span> <span class="k">-&gt;</span> <span data-fsdocs-tip="fs15" data-fsdocs-tip-unique="50" class="rt">R</span><span class="pn">.</span><span data-fsdocs-tip="fs26" data-fsdocs-tip-unique="51" class="id">plot</span> <span data-fsdocs-tip="fs17" data-fsdocs-tip-unique="52" class="d">result</span><span class="pn">)</span>
+</code></pre>
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='576.00pt' height='288.00pt' viewBox='0 0 576.00 288.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw1NzYuMDB8MC4wMHwyODguMDA='>
+    <rect x='0.00' y='0.00' width='576.00' height='288.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw1NzYuMDB8MC4wMHwyODguMDA=)'>
+</g>
+<defs>
+  <clipPath id='cpNTkuMDR8NTQ1Ljc2fDU5LjA0fDIxNC41Ng=='>
+    <rect x='59.04' y='59.04' width='486.72' height='155.52' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNTkuMDR8NTQ1Ljc2fDU5LjA0fDIxNC41Ng==)'>
+</g>
+<g clip-path='url(#cpMC4wMHw1NzYuMDB8MC4wMHwyODguMDA=)'>
+<line x1='77.07' y1='214.56' x2='520.46' y2='214.56' style='stroke-width: 0.75;' />
+<line x1='77.07' y1='214.56' x2='77.07' y2='221.76' style='stroke-width: 0.75;' />
+<line x1='140.41' y1='214.56' x2='140.41' y2='221.76' style='stroke-width: 0.75;' />
+<line x1='203.75' y1='214.56' x2='203.75' y2='221.76' style='stroke-width: 0.75;' />
+<line x1='267.09' y1='214.56' x2='267.09' y2='221.76' style='stroke-width: 0.75;' />
+<line x1='330.44' y1='214.56' x2='330.44' y2='221.76' style='stroke-width: 0.75;' />
+<line x1='393.78' y1='214.56' x2='393.78' y2='221.76' style='stroke-width: 0.75;' />
+<line x1='457.12' y1='214.56' x2='457.12' y2='221.76' style='stroke-width: 0.75;' />
+<line x1='520.46' y1='214.56' x2='520.46' y2='221.76' style='stroke-width: 0.75;' />
+<text x='77.07' y='240.48' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.0</text>
+<text x='140.41' y='240.48' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.1</text>
+<text x='203.75' y='240.48' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.2</text>
+<text x='267.09' y='240.48' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.3</text>
+<text x='330.44' y='240.48' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.4</text>
+<text x='393.78' y='240.48' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.5</text>
+<text x='457.12' y='240.48' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.6</text>
+<text x='520.46' y='240.48' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.7</text>
+<line x1='59.04' y1='192.80' x2='59.04' y2='86.95' style='stroke-width: 0.75;' />
+<line x1='59.04' y1='192.80' x2='51.84' y2='192.80' style='stroke-width: 0.75;' />
+<line x1='59.04' y1='157.52' x2='51.84' y2='157.52' style='stroke-width: 0.75;' />
+<line x1='59.04' y1='122.23' x2='51.84' y2='122.23' style='stroke-width: 0.75;' />
+<line x1='59.04' y1='86.95' x2='51.84' y2='86.95' style='stroke-width: 0.75;' />
+<text transform='translate(41.76,192.80) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='10.67px' lengthAdjust='spacingAndGlyphs'>-2</text>
+<text transform='translate(41.76,157.52) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='10.67px' lengthAdjust='spacingAndGlyphs'>-1</text>
+<text transform='translate(41.76,122.23) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>0</text>
+<text transform='translate(41.76,86.95) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>1</text>
+<polygon points='59.04,214.56 545.76,214.56 545.76,59.04 59.04,59.04 ' style='stroke-width: 0.75;' />
+<text x='302.40' y='269.28' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='50.03px' lengthAdjust='spacingAndGlyphs'>Leverage</text>
+<text transform='translate(12.96,136.80) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='122.06px' lengthAdjust='spacingAndGlyphs'>Standardized residuals</text>
+</g>
+<g clip-path='url(#cpNTkuMDR8NTQ1Ljc2fDU5LjA0fDIxNC41Ng==)'>
+<circle cx='195.03' cy='126.18' r='2.70' style='stroke-width: 0.75;' />
+<circle cx='527.73' cy='81.37' r='2.70' style='stroke-width: 0.75;' />
+<circle cx='245.97' cy='112.48' r='2.70' style='stroke-width: 0.75;' />
+<circle cx='309.20' cy='198.87' r='2.70' style='stroke-width: 0.75;' />
+<circle cx='252.34' cy='77.83' r='2.70' style='stroke-width: 0.75;' />
+<circle cx='152.68' cy='139.40' r='2.70' style='stroke-width: 0.75;' />
+<circle cx='242.92' cy='74.73' r='2.70' style='stroke-width: 0.75;' />
+<circle cx='294.03' cy='114.82' r='2.70' style='stroke-width: 0.75;' />
+<circle cx='222.98' cy='124.55' r='2.70' style='stroke-width: 0.75;' />
+<circle cx='228.04' cy='159.14' r='2.70' style='stroke-width: 0.75;' />
+<polyline points='152.68,137.54 195.03,128.97 222.98,142.03 228.04,131.68 242.92,100.26 245.97,93.59 252.34,78.58 294.03,150.02 309.20,175.64 527.73,81.69 ' style='stroke-width: 0.75; stroke: #DF536B;' />
+<line x1='59.04' y1='122.23' x2='545.76' y2='122.23' style='stroke-width: 0.75; stroke: #BEBEBE; stroke-dasharray: 1.00,3.00;' />
+<line x1='77.07' y1='214.56' x2='77.07' y2='59.04' style='stroke-width: 0.75; stroke: #BEBEBE; stroke-dasharray: 1.00,3.00;' />
+</g>
+<g clip-path='url(#cpMC4wMHw1NzYuMDB8MC4wMHwyODguMDA=)'>
+<text x='302.40' y='283.68' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='403.58px' lengthAdjust='spacingAndGlyphs'>(function (formula, data, subset, weights, na.action, method = "qr", model  ...</text>
+</g>
+<g clip-path='url(#cpNTkuMDR8NTQ1Ljc2fDU5LjA0fDIxNC41Ng==)'>
+<polyline points='81.57,-388.24 86.22,-234.72 90.86,-167.42 95.50,-127.37 100.14,-100.01 104.78,-79.78 109.42,-64.01 114.07,-51.26 118.71,-40.67 123.35,-31.67 127.99,-23.91 132.63,-17.12 137.28,-11.10 141.92,-5.72 146.56,-0.86 151.20,3.54 155.84,7.57 160.49,11.28 165.13,14.70 169.77,17.87 174.41,20.83 179.05,23.59 183.69,26.19 188.34,28.63 192.98,30.93 197.62,33.11 202.26,35.17 206.90,37.13 211.55,39.00 216.19,40.78 220.83,42.48 225.47,44.11 230.11,45.68 234.75,47.18 239.40,48.62 244.04,50.01 248.68,51.35 253.32,52.64 257.96,53.89 262.61,55.10 267.25,56.27 271.89,57.40 276.53,58.50 281.17,59.56 285.82,60.60 290.46,61.61 295.10,62.59 299.74,63.55 304.38,64.48 309.02,65.39 313.67,66.27 318.31,67.14 322.95,67.98 327.59,68.81 332.23,69.62 336.88,70.42 341.52,71.19 346.16,71.95 350.80,72.70 355.44,73.43 360.09,74.15 364.73,74.86 369.37,75.55 374.01,76.24 378.65,76.91 383.29,77.57 387.94,78.22 392.58,78.86 397.22,79.49 401.86,80.11 406.50,80.73 411.15,81.33 415.79,81.93 420.43,82.52 425.07,83.10 429.71,83.68 434.36,84.25 439.00,84.81 443.64,85.37 448.28,85.92 452.92,86.46 457.56,87.00 462.21,87.54 466.85,88.07 471.49,88.60 476.13,89.12 480.77,89.64 485.42,90.15 490.06,90.66 494.70,91.17 499.34,91.68 503.98,92.18 508.63,92.68 513.27,93.18 517.91,93.67 522.55,94.17 527.19,94.66 531.83,95.15 536.48,95.64 541.12,96.13 545.76,96.62 ' style='stroke-width: 0.75; stroke: #9E9E9E; stroke-dasharray: 4.00,4.00;' />
+<polyline points='81.57,632.71 86.22,479.19 90.86,411.89 95.50,371.84 100.14,344.48 104.78,324.24 109.42,308.48 114.07,295.73 118.71,285.14 123.35,276.14 127.99,268.38 132.63,261.58 137.28,255.57 141.92,250.19 146.56,245.33 151.20,240.92 155.84,236.90 160.49,233.19 165.13,229.77 169.77,226.60 174.41,223.64 179.05,220.88 183.69,218.28 188.34,215.84 192.98,213.54 197.62,211.36 202.26,209.30 206.90,207.34 211.55,205.47 216.19,203.69 220.83,201.98 225.47,200.35 230.11,198.79 234.75,197.29 239.40,195.85 244.04,194.46 248.68,193.12 253.32,191.83 257.96,190.58 262.61,189.37 267.25,188.20 271.89,187.07 276.53,185.97 281.17,184.91 285.82,183.87 290.46,182.86 295.10,181.88 299.74,180.92 304.38,179.99 309.02,179.08 313.67,178.20 318.31,177.33 322.95,176.48 327.59,175.66 332.23,174.85 336.88,174.05 341.52,173.28 346.16,172.52 350.80,171.77 355.44,171.04 360.09,170.32 364.73,169.61 369.37,168.92 374.01,168.23 378.65,167.56 383.29,166.90 387.94,166.25 392.58,165.61 397.22,164.98 401.86,164.36 406.50,163.74 411.15,163.14 415.79,162.54 420.43,161.95 425.07,161.37 429.71,160.79 434.36,160.22 439.00,159.66 443.64,159.10 448.28,158.55 452.92,158.01 457.56,157.47 462.21,156.93 466.85,156.40 471.49,155.87 476.13,155.35 480.77,154.83 485.42,154.32 490.06,153.80 494.70,153.30 499.34,152.79 503.98,152.29 508.63,151.79 513.27,151.29 517.91,150.80 522.55,150.30 527.19,149.81 531.83,149.32 536.48,148.83 541.12,148.34 545.76,147.85 ' style='stroke-width: 0.75; stroke: #9E9E9E; stroke-dasharray: 4.00,4.00;' />
+<polyline points='81.57,-599.69 86.22,-382.58 90.86,-287.40 95.50,-230.76 100.14,-192.07 104.78,-163.45 109.42,-141.15 114.07,-123.12 118.71,-108.14 123.35,-95.43 127.99,-84.45 132.63,-74.84 137.28,-66.33 141.92,-58.71 146.56,-51.85 151.20,-45.62 155.84,-39.92 160.49,-34.68 165.13,-29.85 169.77,-25.36 174.41,-21.18 179.05,-17.27 183.69,-13.60 188.34,-10.15 192.98,-6.89 197.62,-3.81 202.26,-0.89 206.90,1.88 211.55,4.52 216.19,7.04 220.83,9.45 225.47,11.76 230.11,13.97 234.75,16.09 239.40,18.13 244.04,20.09 248.68,21.99 253.32,23.81 257.96,25.58 262.61,27.29 267.25,28.94 271.89,30.54 276.53,32.10 281.17,33.60 285.82,35.07 290.46,36.50 295.10,37.88 299.74,39.24 304.38,40.55 309.02,41.84 313.67,43.09 318.31,44.32 322.95,45.51 327.59,46.68 332.23,47.83 336.88,48.95 341.52,50.05 346.16,51.13 350.80,52.18 355.44,53.22 360.09,54.24 364.73,55.24 369.37,56.22 374.01,57.18 378.65,58.13 383.29,59.07 387.94,59.99 392.58,60.89 397.22,61.78 401.86,62.66 406.50,63.53 411.15,64.39 415.79,65.23 420.43,66.07 425.07,66.89 429.71,67.71 434.36,68.51 439.00,69.31 443.64,70.09 448.28,70.87 452.92,71.65 457.56,72.41 462.21,73.17 466.85,73.92 471.49,74.66 476.13,75.40 480.77,76.14 485.42,76.86 490.06,77.59 494.70,78.31 499.34,79.02 503.98,79.73 508.63,80.44 513.27,81.14 517.91,81.84 522.55,82.54 527.19,83.24 531.83,83.93 536.48,84.62 541.12,85.32 545.76,86.01 ' style='stroke-width: 0.75; stroke: #9E9E9E; stroke-dasharray: 4.00,4.00;' />
+<polyline points='81.57,844.16 86.22,627.05 90.86,531.87 95.50,475.23 100.14,436.54 104.78,407.92 109.42,385.62 114.07,367.59 118.71,352.61 123.35,339.90 127.99,328.92 132.63,319.31 137.28,310.79 141.92,303.18 146.56,296.32 151.20,290.09 155.84,284.39 160.49,279.15 165.13,274.32 169.77,269.83 174.41,265.65 179.05,261.74 183.69,258.07 188.34,254.62 192.98,251.36 197.62,248.28 202.26,245.36 206.90,242.59 211.55,239.95 216.19,237.43 220.83,235.02 225.47,232.71 230.11,230.50 234.75,228.38 239.40,226.34 244.04,224.38 248.68,222.48 253.32,220.66 257.96,218.89 262.61,217.18 267.25,215.53 271.89,213.93 276.53,212.37 281.17,210.86 285.82,209.40 290.46,207.97 295.10,206.59 299.74,205.23 304.38,203.92 309.02,202.63 313.67,201.38 318.31,200.15 322.95,198.96 327.59,197.79 332.23,196.64 336.88,195.52 341.52,194.42 346.16,193.34 350.80,192.29 355.44,191.25 360.09,190.23 364.73,189.23 369.37,188.25 374.01,187.29 378.65,186.34 383.29,185.40 387.94,184.48 392.58,183.58 397.22,182.69 401.86,181.81 406.50,180.94 411.15,180.08 415.79,179.24 420.43,178.40 425.07,177.58 429.71,176.76 434.36,175.96 439.00,175.16 443.64,174.38 448.28,173.60 452.92,172.82 457.56,172.06 462.21,171.30 466.85,170.55 471.49,169.81 476.13,169.07 480.77,168.33 485.42,167.60 490.06,166.88 494.70,166.16 499.34,165.45 503.98,164.74 508.63,164.03 513.27,163.33 517.91,162.63 522.55,161.93 527.19,161.23 531.83,160.54 536.48,159.85 541.12,159.15 545.76,158.46 ' style='stroke-width: 0.75; stroke: #9E9E9E; stroke-dasharray: 4.00,4.00;' />
+<line x1='69.84' y1='206.46' x2='91.44' y2='206.46' style='stroke-width: 0.75; stroke: #9E9E9E; stroke-dasharray: 4.00,4.00;' />
+<text x='94.14' y='210.76' style='font-size: 12.00px;fill: #9E9E9E; font-family: "Arial";' textLength='84.33px' lengthAdjust='spacingAndGlyphs'>Cook's distance</text>
+</g>
+<g clip-path='url(#cpMC4wMHw1NzYuMDB8MC4wMHwyODguMDA=)'>
+<line x1='545.76' y1='158.46' x2='545.76' y2='86.01' style='stroke-width: 0.75;' />
+<line x1='545.76' y1='158.46' x2='545.76' y2='158.46' style='stroke-width: 0.75;' />
+<line x1='545.76' y1='147.85' x2='545.76' y2='147.85' style='stroke-width: 0.75;' />
+<line x1='545.76' y1='96.62' x2='545.76' y2='96.62' style='stroke-width: 0.75;' />
+<line x1='545.76' y1='86.01' x2='545.76' y2='86.01' style='stroke-width: 0.75;' />
+<text x='549.36' y='161.69' style='font-size: 9.00px;fill: #9E9E9E; font-family: "Arial";' textLength='5.00px' lengthAdjust='spacingAndGlyphs'>1</text>
+<text x='549.36' y='151.07' style='font-size: 9.00px;fill: #9E9E9E; font-family: "Arial";' textLength='12.50px' lengthAdjust='spacingAndGlyphs'>0.5</text>
+<text x='549.36' y='99.84' style='font-size: 9.00px;fill: #9E9E9E; font-family: "Arial";' textLength='12.50px' lengthAdjust='spacingAndGlyphs'>0.5</text>
+<text x='549.36' y='89.23' style='font-size: 9.00px;fill: #9E9E9E; font-family: "Arial";' textLength='5.00px' lengthAdjust='spacingAndGlyphs'>1</text>
+<text x='302.40' y='52.56' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='121.39px' lengthAdjust='spacingAndGlyphs'>Residuals vs Leverage</text>
+<text x='524.13' y='83.52' text-anchor='end' style='font-size: 9.00px; font-family: "Arial";' textLength='5.00px' lengthAdjust='spacingAndGlyphs'>2</text>
+<text x='305.60' y='203.88' text-anchor='end' style='font-size: 9.00px; font-family: "Arial";' textLength='5.00px' lengthAdjust='spacingAndGlyphs'>4</text>
+<text x='246.52' y='76.88' style='font-size: 9.00px; font-family: "Arial";' textLength='5.00px' lengthAdjust='spacingAndGlyphs'>7</text>
+</g>
+</g>
+</svg>
+
+<p>That's it - while simple, we hope this example illustrate
+how you would go about to use any existing R statistical package.
+While the details would differ, the general approach would
+remain the same. Happy modelling!</p>
+
+        <div popover class="fsdocs-tip" id="fs1">namespace RProvider</div>
+<div popover class="fsdocs-tip" id="fs2">module Operators
+
+from RProvider<br /><em>&lt;summary&gt;
+ Custom operators that make composing and working with
+ R symbolic expressions easier.
+&lt;/summary&gt;</em></div>
+<div popover class="fsdocs-tip" id="fs3">namespace RProvider.graphics</div>
+<div popover class="fsdocs-tip" id="fs4">namespace RProvider.stats</div>
+<div popover class="fsdocs-tip" id="fs5">val rng: System.Random</div>
+<div popover class="fsdocs-tip" id="fs6">namespace System</div>
+<div popover class="fsdocs-tip" id="fs7">Multiple items<br />type Random =
+  new: unit -&gt; unit + 1 overload
+  member GetHexString: stringLength: int * ?lowercase: bool -&gt; string + 1 overload
+  member GetItems&lt;&#39;T&gt; : choices: ReadOnlySpan&lt;&#39;T&gt; * length: int -&gt; &#39;T array + 2 overloads
+  member GetString: choices: ReadOnlySpan&lt;char&gt; * length: int -&gt; string
+  member Next: unit -&gt; int + 2 overloads
+  member NextBytes: buffer: byte array -&gt; unit + 1 overload
+  member NextDouble: unit -&gt; float
+  member NextInt64: unit -&gt; int64 + 2 overloads
+  member NextSingle: unit -&gt; float32
+  member Shuffle&lt;&#39;T&gt; : values: Span&lt;&#39;T&gt; -&gt; unit + 1 overload
+  ...<br /><em>&lt;summary&gt;Represents a pseudo-random number generator, which is an algorithm that produces a sequence of numbers that meet certain statistical requirements for randomness.&lt;/summary&gt;</em><br /><br />--------------------<br />System.Random() : System.Random<br />System.Random(Seed: int) : System.Random</div>
+<div popover class="fsdocs-tip" id="fs8">val rand: unit -&gt; float</div>
+<div popover class="fsdocs-tip" id="fs9">System.Random.NextDouble() : float</div>
+<div popover class="fsdocs-tip" id="fs10">val X1s: float list</div>
+<div popover class="fsdocs-tip" id="fs11">val i: int</div>
+<div popover class="fsdocs-tip" id="fs12">val X2s: float list</div>
+<div popover class="fsdocs-tip" id="fs13">val Ys: float list</div>
+<div popover class="fsdocs-tip" id="fs14">val dataset: Abstractions.RExpr</div>
+<div popover class="fsdocs-tip" id="fs15">type R =
+  static member ``!`` : ?paramArray: obj array -&gt; RExpr + 2 overloads
+  static member ``!=`` : ?paramArray: obj array -&gt; RExpr + 2 overloads
+  static member ``!_hexmode`` : ?a: obj -&gt; RExpr + 2 overloads
+  static member ``!_octmode`` : ?a: obj -&gt; RExpr + 2 overloads
+  static member ``$`` : ?paramArray: obj array -&gt; RExpr + 2 overloads
+  static member ``$&lt;-`` : ?paramArray: obj array -&gt; RExpr + 2 overloads
+  static member ``$&lt;-_POSIXlt`` : ?x: obj * ?name: obj * ?value: obj -&gt; RExpr + 2 overloads
+  static member ``$&lt;-_data_frame`` : ?x: obj * ?name: obj * ?value: obj -&gt; RExpr + 2 overloads
+  static member ``$_DLLInfo`` : ?x: obj * ?name: obj -&gt; RExpr + 2 overloads
+  static member ``$_package__version`` : ?x: obj * ?name: obj -&gt; RExpr + 2 overloads
+  ...<br /><em>Base R functions.</em></div>
+<div popover class="fsdocs-tip" id="fs16">R.data_frame(paramsByName: List&lt;string * obj&gt;) : Abstractions.RExpr<br /><em>Data Frames</em><br />R.data_frame(paramsByName: System.Collections.Generic.IDictionary&lt;string,obj&gt;) : Abstractions.RExpr<br /><em>Data Frames</em><br />R.data_frame(?row_names: obj, ?check_rows: obj, ?check_names: obj, ?fix_empty_names: obj, ?stringsAsFactors: obj, ?paramArray: obj array) : Abstractions.RExpr<br /><em>Data Frames</em></div>
+<div popover class="fsdocs-tip" id="fs17">val result: Abstractions.RExpr</div>
+<div popover class="fsdocs-tip" id="fs18">type R =
+  static member AIC: ?object: obj * ?k: obj * ?paramArray: obj array -&gt; RExpr + 2 overloads
+  static member ARMAacf: ?ar: obj * ?ma: obj * ?lag_max: obj * ?pacf: obj -&gt; RExpr + 2 overloads
+  static member ARMAtoMA: ?ar: obj * ?ma: obj * ?lag_max: obj -&gt; RExpr + 2 overloads
+  static member BIC: ?object: obj * ?paramArray: obj array -&gt; RExpr + 2 overloads
+  static member Box_test: ?x: obj * ?lag: obj * ?``type`` : obj * ?fitdf: obj -&gt; RExpr + 2 overloads
+  static member C: ?object: obj * ?contr: obj * ?how_many: obj * ?paramArray: obj array -&gt; RExpr + 2 overloads
+  static member D: ?expr: obj * ?name: obj -&gt; RExpr + 2 overloads
+  static member DF2formula: ?x: obj * ?env: obj -&gt; RExpr + 2 overloads
+  static member Gamma: ?link: obj -&gt; RExpr + 2 overloads
+  static member HoltWinters: ?x: obj * ?alpha: obj * ?beta: obj * ?gamma: obj * ?seasonal: obj * ?start_periods: obj * ?l_start: obj * ?b_start: obj * ?s_start: obj * ?optim_start: obj * ?optim_control: obj -&gt; RExpr + 2 overloads
+  ...<br /><em>R statistical functions.</em></div>
+<div popover class="fsdocs-tip" id="fs19">R.lm(paramsByName: List&lt;string * obj&gt;) : Abstractions.RExpr<br /><em>Fitting Linear Models</em><br />R.lm(paramsByName: System.Collections.Generic.IDictionary&lt;string,obj&gt;) : Abstractions.RExpr<br /><em>Fitting Linear Models</em><br />R.lm(?formula: obj, ?data: obj, ?subset: obj, ?weights: obj, ?na_action: obj, ?method: obj, ?model: obj, ?x: obj, ?y: obj, ?qr: obj, ?singular_ok: obj, ?contrasts: obj, ?offset: obj, ?paramArray: obj array) : Abstractions.RExpr<br /><em>Fitting Linear Models</em></div>
+<div popover class="fsdocs-tip" id="fs20">val coefficients: Runtime.RTypes.Real.Vector.RRealVector&lt;1&gt;</div>
+<div popover class="fsdocs-tip" id="fs21">val residuals: Runtime.RTypes.Real.Vector.RRealVector&lt;1&gt;</div>
+<div popover class="fsdocs-tip" id="fs22">val summary: Abstractions.RExpr</div>
+<div popover class="fsdocs-tip" id="fs23">R.summary(paramsByName: List&lt;string * obj&gt;) : Abstractions.RExpr<br /><em>Object Summaries</em><br />R.summary(paramsByName: System.Collections.Generic.IDictionary&lt;string,obj&gt;) : Abstractions.RExpr<br /><em>Object Summaries</em><br />R.summary(?object: obj, ?paramArray: obj array) : Abstractions.RExpr<br /><em>Object Summaries</em></div>
+<div popover class="fsdocs-tip" id="fs24">module Graphics
+
+from RProvider<br /><em>&lt;summary&gt;
+ Functions for working with R graphics
+&lt;/summary&gt;</em></div>
+<div popover class="fsdocs-tip" id="fs25">val svg: width: float -&gt; height: float -&gt; doPlot: (unit -&gt; Abstractions.RExpr) -&gt; string<br /><em>&lt;summary&gt;Capture the output of an R function that uses a graphics device into a string.&lt;/summary&gt;<br />&lt;param name=&quot;width&quot;&gt;Width of the SVG to generate&lt;/param&gt;<br />&lt;param name=&quot;height&quot;&gt;Height of the SVG to generate&lt;/param&gt;<br />&lt;param name=&quot;doPlot&quot;&gt;A function that has the side-effect of writing to an active R graphics device.&lt;/param&gt;<br />&lt;returns&gt;An SVG-formatted XML string.&lt;/returns&gt;</em></div>
+<div popover class="fsdocs-tip" id="fs26">R.plot(paramsByName: List&lt;string * obj&gt;) : Abstractions.RExpr<br /><em>Generic X-Y Plotting</em><br />R.plot(paramsByName: System.Collections.Generic.IDictionary&lt;string,obj&gt;) : Abstractions.RExpr<br /><em>Generic X-Y Plotting</em><br />R.plot(?x: obj, ?y: obj, ?paramArray: obj array) : Abstractions.RExpr<br /><em>Generic X-Y Plotting</em></div>
+
+    </div>
+</main>
+<aside id="fsdocs-page-menu">
+    <p id="on-this-page">On this page</p>
+    <ul>
+  <li class="level-1">
+    <a href="#Quickstart-Using-Statistical-Packages">
+      Quickstart: Using Statistical Packages
+    </a>
+  </li>
+  <li class="level-2">
+    <a href="#Example-Linear-Regression">
+      Example: Linear Regression
+    </a>
+  </li>
+  <li class="level-2">
+    <a href="#Extracting-Results-from-R-to-F">
+      Extracting Results from R to F#
+    </a>
+  </li>
+</ul>
+</aside>
+<dialog>
+    <input type="search" placeholder="Search docs" />
+    <div class="results">
+        <ul></ul>
+        <p class="empty">Type something to start searching.</p>
+    </div>
+</dialog>
+<script type="module" src="https://fslab.org/RProvider/content/fsdocs-tips.js"></script>
+<script type="module" src="https://fslab.org/RProvider/content/fsdocs-theme-toggle.js"></script>
+<script type="module" src="https://fslab.org/RProvider/content/fsdocs-details-toggle.js"></script>
+<script type="module" src="https://fslab.org/RProvider/content/fsdocs-theme.js"></script>
+<script type="module" src="https://fslab.org/RProvider/content/fsdocs-search.js"></script>
+<script type="module" src="https://fslab.org/RProvider/content/fsdocs-copy-button.js"></script>
+
+</body>
+</html>
