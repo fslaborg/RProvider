@@ -22,14 +22,13 @@ module Graphics =
     /// <returns>An SVG-formatted XML string.</returns>
     let svg (width:float) (height:float) (doPlot: unit -> Abstractions.RExpr) =
         
-        let globEnv = RInterop.globalEnvironment()
         let tempFileName = System.IO.Path.GetTempFileName()
         LogFile.logf "Making SVG in temp file: %s" tempFileName
 
         try
-            if RInterop.isPackageInstalled globEnv "svglite" then
+            if RInterop.isPackageInstalled Singletons.globalEnv.Value "svglite" then
                 LogFile.logf "Using svglite::svglite"
-                RInterop.callFuncByName globEnv "svglite" "svglite"
+                RInterop.callFuncByName Singletons.globalEnv.Value "svglite" "svglite"
                     (namedParams [
                         "file", box tempFileName
                         "width", box width
@@ -37,9 +36,9 @@ module Graphics =
                     ]) [||]
                 |> ignore
 
-            else if hasCairo globEnv then
+            else if hasCairo Singletons.globalEnv.Value then
                 LogFile.logf "Using grDevices::svg (cairo available)"
-                RInterop.callFuncByName globEnv "grDevices" "svg" (namedParams [
+                RInterop.callFuncByName Singletons.globalEnv.Value "grDevices" "svg" (namedParams [
                     "filename", box tempFileName
                     "width", box width
                     "height", box height
@@ -48,7 +47,7 @@ module Graphics =
             else failwith "Not able to generate SVG. Package svglite not installed and Cairo not available."
 
             doPlot() |> ignore
-            RInterop.callFuncByName globEnv "grDevices" "dev.off" [] [||] |> ignore
+            RInterop.callFuncByName Singletons.globalEnv.Value "grDevices" "dev.off" [] [||] |> ignore
             System.IO.File.ReadAllText tempFileName
         
         finally

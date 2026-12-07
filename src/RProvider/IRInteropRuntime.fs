@@ -59,14 +59,12 @@ type IRInteropRuntime =
 
     static member globalEnvironment() : RExpr =
         LogFile.logf "globalEnvironment"
-        let env = RProvider.Runtime.RInterop.globalEnvironment ()
-        let sexp: RBridge.SymbolicExpression = { ptr = env.Pointer }
-        sexp |> RExprWrapper.toRProvider
+        Singletons.globalEnv.Value.Sexp |> RExprWrapper.toRProvider
 
     static member loadRDataFile(fileName: string) : RProvider.Abstractions.RData =
         LogFile.logf "loadRDataFile"
         let sexp = REnv.loadRDataFile fileName
-        { ptr = sexp.Pointer } |> RExpr.wrap |> RData.wrap
+        sexp.Sexp |> RExprWrapper.toRProvider |> RData.wrap
 
     static member getRDataSymbol (env: RData) (name: string) : RExpr =
         LogFile.logf "getRDataSymbol"

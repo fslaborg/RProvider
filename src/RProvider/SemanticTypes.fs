@@ -9,9 +9,11 @@ module internal RExprWrapper =
 
     open RProvider.Abstractions
 
-    let toRBridge (ex: RExpr) : RBridge.SymbolicExpression = { ptr = (RExpr.unwrap ex).ptr }
+    let toRBridge (ex: RExpr) : RBridge.SymbolicExpression =
+        RExpr.unwrap ex :?> SymbolicExpression
 
-    let toRProvider (ex: RBridge.SymbolicExpression) : RExpr = RExpr.wrap { ptr = ex.ptr }
+    let toRProvider (ex: RBridge.SymbolicExpression) : RExpr =
+        RExpr.wrap ex
 
 /// Types representing common R types, and
 /// functions for working with them.
@@ -70,24 +72,21 @@ module RTypes =
         let passThrough _ (v: obj) = v :?> SymbolicExpression
 
         let baseOp (fn: string) (a: SymbolicExpression) tryMake =
-            let rEnv = Environment.globalEnv Singletons.engine.Value
-            let sexp = Call.callFuncByName passThrough rEnv "base" fn Seq.empty [| a |]
+            let sexp = Call.callFuncByName passThrough Singletons.globalEnv.Value "base" fn Seq.empty [| a |]
 
             match sexp with
             | Ok sexp -> tryMake sexp |> Option.get
             | Error e -> failwith e
 
         let baseOp2 (fn: string) (a: SymbolicExpression) (b: SymbolicExpression) tryMake =
-            let rEnv = Environment.globalEnv Singletons.engine.Value
-            let sexp = Call.callFuncByName passThrough rEnv "base" fn Seq.empty [| a; b |]
+            let sexp = Call.callFuncByName passThrough Singletons.globalEnv.Value "base" fn Seq.empty [| a; b |]
 
             match sexp with
             | Ok sexp -> tryMake sexp |> Option.get
             | Error e -> failwith e
 
         let baseOpArray (fn: string) (a: SymbolicExpression array) tryMake =
-            let rEnv = Environment.globalEnv Singletons.engine.Value
-            let sexp = Call.callFuncByName passThrough rEnv "base" fn Seq.empty (a |> Array.map(fun a -> a :> obj))
+            let sexp = Call.callFuncByName passThrough Singletons.globalEnv.Value "base" fn Seq.empty (a |> Array.map(fun a -> a :> obj))
 
             match sexp with
             | Ok sexp -> tryMake sexp |> Option.get

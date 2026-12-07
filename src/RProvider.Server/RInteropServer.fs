@@ -43,9 +43,7 @@ module internal EventLoop =
     let runServerCommandSafe f =
         LogFile.logf "Adding work item to queue"
         use evt = new System.Threading.AutoResetEvent(false)
-        LogFile.logf "Debug 1"
         let result = ref (Choice1Of3())
-        LogFile.logf "Debug 2"
 
         // Add function with exception handling to the queue & wait for result
         queue.Add(

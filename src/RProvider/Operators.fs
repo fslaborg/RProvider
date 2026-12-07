@@ -14,7 +14,7 @@ module Operators =
     let op_Dynamic (expr: RExpr) (mem: string) =
         try
             let unwrapped = RExprWrapper.toRBridge expr
-            let forced = RInterop.callFuncByName (RInterop.globalEnvironment()) "base" "eval" [] [| expr |]
+            let forced = RInterop.callFuncByName Singletons.globalEnv.Value "base" "eval" [] [| expr |]
             match forced with
             | ActivePatterns.S4Object Singletons.engine.Value s4Class -> SymbolicExpression.trySlot mem unwrapped |> Option.get
             | ActivePatterns.DataFrame Singletons.engine.Value df -> SymbolicExpression.column mem df
@@ -22,8 +22,14 @@ module Operators =
             |> RExprWrapper.toRProvider
         with
         | :? System.ArgumentOutOfRangeException ->
-            RExprWrapper.toRProvider { ptr = Singletons.engine.Value.invoke(fun e -> e.Api.nilValue) }
+            RExprWrapper.toRProvider (Singletons.engine.Value.invoke(fun e -> e.Api.nilValue))
 
     /// When calling an R function, use the => operator in a list
     /// to set a parameter: [ "someparam" => 2 ]
     let (=>) (key: string) (value: 'a) = key, box value
+
+    let (|>>) = DisposeOps.(|>>)
+
+    let (|>>=) = DisposeOps.(|>>=)
+
+    let (|>>!) = DisposeOps.(|>>!)

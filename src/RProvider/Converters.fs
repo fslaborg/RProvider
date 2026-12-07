@@ -195,10 +195,10 @@ module Convert =
         // Pass-through of basic R expression values:
         | :? SymbolicExpression as s -> s
         | :? RProvider.Abstractions.RExpr as s -> RExprWrapper.toRBridge s
-        | :? RBridge.Extensions.REnvironment as s -> s.AsSymbolicExpression
+        | :? RBridge.Extensions.REnvironment as s -> s.Sexp
 
         // .NET primitives:
-        | null -> { ptr = eng.invoke(fun e -> e.Api.nilValue) }
+        | null -> eng.invoke(fun e -> e.Api.nilValue)
         | :? string as s -> Create.stringVector eng [| nullToNone s |]
         | :? array<string> as xs -> Create.stringVector eng (Array.map nullToNone xs)
         | :? list<string> as xs -> Create.stringVector eng (List.map nullToNone xs)

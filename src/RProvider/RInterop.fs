@@ -8,13 +8,14 @@ open RProvider.Common
 open RProvider.Common.Serialisation
 open RProvider.Runtime
 open RProvider
+open DisposeOps
+
 
 /// [omit]
 /// The layer that the type provider accesses to
 /// interop with R.
 module RInterop =
 
-    // TODO Move to more sensible location.
     type private ResultBuilder() =
         member _.Bind(m, f) = Result.bind f m
         member _.Return(x) = Ok x
@@ -32,39 +33,36 @@ module RInterop =
     /// List packages available in the loaded R instance.
     let getPackages () : string [] =
         LogFile.logf "Communicating with R to get packages"
-        let globEnv = Environment.globalEnv Singletons.engine.Value
 
-        match Evaluate.eval globEnv ".packages(all.available=T)" with
+        match Evaluate.eval Singletons.globalEnv.Value ".packages(all.available=T)" with
         | Error e ->
             LogFile.logf "Failed to get packages from R: %s" e
             Array.empty
         | Ok v ->
-            match v with
+            v |>> function
             | CharacterVector Singletons.engine.Value v ->
                 v
-                |> Extract.extractStringArray Singletons.engine.Value
+                |>> Extract.extractStringArray Singletons.engine.Value
                 |> Array.choose id
             | _ -> failwith "Unexpected result getting packages"
 
+    open DisposeOps
+
     /// Get the description for a particular package from R.
     let getPackageDescription packageName : string =
-        let globEnv = Environment.globalEnv Singletons.engine.Value
-
-        Evaluate.eval globEnv (sprintf "packageDescription(\"%s\")$Description" packageName)
-        |> Result.bind (SymbolicExpression.tryGetValue >> ofOption "[Could not extract package description]")
+        Evaluate.eval Singletons.globalEnv.Value (sprintf "packageDescription(\"%s\")$Description" packageName)
+        |>>! (SymbolicExpression.tryGetValue >> ofOption "[Could not extract package description]")
         |> Result.defaultValue "[Could not get package description from R]"
 
     /// Read a package's metadata to extract descriptions
     /// of each user-facing function.
     let getFunctionDescriptions packageName : (string * string) array =
-        let globEnv = Environment.globalEnv Singletons.engine.Value
-
         let evalStringArray expr : Result<string [], string> =
-            Evaluate.eval globEnv expr
-            |> Result.bind (SymbolicExpression.tryGetValue >> ofOption "Could not extract to string array")
+            Evaluate.eval Singletons.globalEnv.Value expr
+            |>>! (SymbolicExpression.tryGetValue >> ofOption "Could not extract to string array")
 
         result {
-            do! Evaluate.exec globEnv $"rds <- readRDS(system.file('Meta', 'Rd.rds', package = '{packageName}'))"
+            do! Evaluate.exec Singletons.globalEnv.Value $"rds <- readRDS(system.file('Meta', 'Rd.rds', package = '{packageName}'))"
             let! names = evalStringArray "rds$Name"
             let! titles = evalStringArray "rds$Title"
             return Array.zip names titles
@@ -73,10 +71,8 @@ module RInterop =
 
     let loadPackage packageName : unit =
         if not (Singletons.loadedPackages.Contains packageName) then
-            let globalEnv = Environment.globalEnv Singletons.engine.Value
-
-            let result =
-                Evaluate.eval globalEnv ("require(" + packageName + ")")
+            use result =
+                Evaluate.eval Singletons.globalEnv.Value ("require(" + packageName + ")")
                 |> Result.defaultWith (fun _ -> failwith "Failed to load package")
 
             match SymbolicExpression.tryGetValue<bool option> result |> ofOption "Failed to load package" with
@@ -127,15 +123,14 @@ module RInterop =
         // Get the package environment (not namespace environment)
         let pkgNs = Environment.ofNamespace Singletons.engine.Value packageName
 
-        let globalEnv = Environment.globalEnv Singletons.engine.Value
         let names = 
-            Call.callFuncByName Convert.toR globalEnv "base" "getNamespaceExports" [] [| pkgNs |]
-            |> Result.map (Extract.extractStringArray Singletons.engine.Value >> Array.choose id)
+            Call.callFuncByName Convert.toR Singletons.globalEnv.Value "base" "getNamespaceExports" [] [| pkgNs |]
+            |>>= (Extract.extractStringArray Singletons.engine.Value >> Array.choose id)
             |> Result.defaultValue [||]
 
         let lazyData =
-            Evaluate.eval globalEnv (sprintf "ls(loadNamespace(\"%s\")$.__NAMESPACE__.$lazydata)" packageName)
-            |> Result.map (Extract.extractStringArray Singletons.engine.Value >> Array.choose id)
+            Evaluate.eval Singletons.globalEnv.Value (sprintf "ls(loadNamespace(\"%s\")$.__NAMESPACE__.$lazydata)" packageName)
+            |>>= (Extract.extractStringArray Singletons.engine.Value >> Array.choose id)
             |> Result.defaultValue [||]
 
         names
@@ -144,12 +139,12 @@ module RInterop =
                 match Environment.tryGetValue Singletons.engine.Value pkgNs name with
                 | None -> None
                 | Some sexp ->
-                    let forced = Promise.force Singletons.engine.Value sexp
+                    use forced = Promise.force Singletons.engine.Value sexp
                     let info = bindingInfo forced
                     Some(name, serializeRValue info))
         |> Array.append (lazyData |> Array.map(fun l -> l, serializeRValue RValue.Value))
 
-    let globalEnvironment () = Environment.globalEnv Singletons.engine.Value
+    let globalEnvironment () = Singletons.globalEnv.Value
 
     /// Given an R environment scope, call a function given the
     /// named and unnamed arguments.
@@ -220,10 +215,9 @@ module Printing =
         let temp = System.IO.Path.GetTempFileName()
 
         try
-            let env = Environment.globalEnv Singletons.engine.Value
-            callSink env (Some temp)
-            callPrint env sexp
-            callSink env None
+            callSink Singletons.globalEnv.Value (Some temp)
+            callPrint Singletons.globalEnv.Value sexp
+            callSink Singletons.globalEnv.Value None
             System.IO.File.ReadAllText temp
         finally
             System.IO.File.Delete temp

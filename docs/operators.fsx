@@ -55,3 +55,18 @@ R.eval "setClass('testclass', representation(foo='character', bar='integer'))"
 let test = R.eval "new('testclass', foo='s4', bar=1:4)"
 
 test?foo
+
+(**
+# Memory management
+
+The RExpr type that represents R expressions is disposable. Although all R
+backing objects will be disposed eventually when objects go out-of-scope, you
+can more aggresively control R memory management by using `use`. However, when
+using forward pipes or Result.bind for example, this is more difficult.
+
+RProvider includes a few operators to pipe R expressions together. For example,
+for when you wish to use a normal forward pipe, but also dispose:
+*)
+
+R.c [ 1. .. 12. ]
+|>> R.mean
