@@ -7,6 +7,9 @@ on:
 jobs:
   build:
     runs-on: ${{ matrix.os }}
+    permissions:
+      id-token: write
+      contents: read
     strategy:
       matrix:
         r-version: [ '4.5.0' ]
@@ -60,6 +63,13 @@ jobs:
         publish_dir: ./output
         publish_branch: gh-pages
         force_orphan: true
+
+    - name: NuGet login (OIDC → temp API key)
+      uses: NuGet/login@v1
+      if: matrix.os == 'macos-latest' && matrix.arch == 'arm64'
+      id: login
+      with:
+        user: ${{ secrets.NUGET_USER }}    
     - name: Publish NuGets (if this version not published before)
-      if: matrix.os == 'macos-latest'
-      run: dotnet nuget push bin/*.nupkg -s https://api.nuget.org/v3/index.json -k ${{ secrets.NUGETKEY }} --skip-duplicate
+      if: matrix.os == 'macos-latest' && matrix.arch == 'arm64'
+      run: dotnet nuget push bin/*.nupkg --source https://api.nuget.org/v3/index.json --api-key ${{steps.login.outputs.NUGET_API_KEY}} --skip-duplicate
