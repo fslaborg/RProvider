@@ -9,7 +9,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     permissions:
       id-token: write
-      contents: read
+      contents: write
     strategy:
       matrix:
         r-version: [ '4.5.0' ]
