@@ -32,6 +32,32 @@ let interop =
             let asFunction = functions |> Array.tryFind(fun f -> fst f = "as.function") |> Option.map snd
             Expect.isNonEmpty functions "Base package description was empty"
             Expect.equal asFunction (Some "Convert Object to Function") "as.function description was wrong"
+
+        testCase "Function documentation includes argument descriptions for 'base'" <| fun _ ->
+            let documentation = RInterop.getFunctionDocumentation "base"
+
+            let asFunction =
+                documentation
+                |> Array.tryFind (fun (name, _, _) -> name = "as.function")
+
+            match asFunction with
+            | Some (_, title, arguments) ->
+                Expect.equal title "Convert Object to Function" "as.function title was wrong"
+
+                let argumentDescription =
+                    arguments
+                    |> Array.tryFind (fun (name, _) -> name = "x")
+                    |> Option.map snd
+
+                Expect.equal
+                    argumentDescription
+                    (Some "object to convert, a list for the default method.")
+                    "as.function argument description was wrong"
+            | None -> failtest "as.function documentation was not found"
+
+        testCase "Function documentation is empty for a non-existent package" <| fun _ ->
+            let documentation = RInterop.getFunctionDocumentation "made-up-package"
+            Expect.isEmpty documentation "Expected no documentation for a non-existent package"
     
         testCase "Can load the 'zoo' package" <| fun _ ->
             RInterop.loadPackage "zoo"

@@ -46,6 +46,8 @@ module Main =
 
             | GetFunctionDescriptions pkg -> server.GetFunctionDescriptions pkg |> FunctionDescriptions
 
+            | GetFunctionDocumentation pkg -> server.GetFunctionDocumentation pkg |> FunctionDocumentation
+
             | GetPackageDescription pkg -> server.GetPackageDescription pkg |> PackageDescription
 
             | GetRDataSymbols path -> server.GetRDataSymbols path |> RDataSymbols

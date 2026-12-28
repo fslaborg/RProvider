@@ -23,6 +23,9 @@ type IRInteropServer =
 
     /// Returns an array with pairs consisting of function name and its description
     abstract member GetFunctionDescriptions: string -> (string * string) []
+    /// Returns function documentation consisting of the function name, title and
+    /// pairs of argument name and argument description
+    abstract member GetFunctionDocumentation: string -> (string * string * (string * string)[]) []
     /// Returns the description (documentation) for a given package
     abstract member GetPackageDescription: string -> string
 
@@ -42,6 +45,7 @@ module InteropServer =
         | LoadPackage of string
         | GetBindings of string
         | GetFunctionDescriptions of string
+        | GetFunctionDocumentation of string
         | GetPackageDescription of string
         | GetRDataSymbols of string
 
@@ -51,6 +55,7 @@ module InteropServer =
         | UnitResult
         | Bindings of (string * string)[]
         | FunctionDescriptions of (string * string)[]
+        | FunctionDocumentation of (string * string * (string * string)[])[]
         | PackageDescription of string
         | RDataSymbols of (string * option<System.Type>)[]
         | ServerError of string
@@ -77,6 +82,10 @@ module InteropServer =
                 w.Write "GetFunctionDescriptions"
                 w.Write pkg
 
+            | GetFunctionDocumentation pkg ->
+                w.Write "GetFunctionDocumentation"
+                w.Write pkg
+
             | GetPackageDescription pkg ->
                 w.Write "GetPackageDescription"
                 w.Write pkg
@@ -92,6 +101,7 @@ module InteropServer =
             | "LoadPackage" -> LoadPackage (r.ReadString())
             | "GetBindings" -> GetBindings (r.ReadString())
             | "GetFunctionDescriptions" -> GetFunctionDescriptions (r.ReadString())
+            | "GetFunctionDocumentation" -> GetFunctionDocumentation (r.ReadString())
             | "GetPackageDescription" -> GetPackageDescription (r.ReadString())
             | "GetRDataSymbols" -> GetRDataSymbols (r.ReadString())
             | other -> failwithf "Unknown ServerRequest case: %s" other
@@ -127,6 +137,17 @@ module InteropServer =
                 for (a, b) in arr do
                     w.Write a
                     w.Write b
+
+            | FunctionDocumentation arr ->
+                w.Write "FunctionDocumentation"
+                w.Write arr.Length
+                for (name, title, args) in arr do
+                    w.Write name
+                    w.Write title
+                    w.Write args.Length
+                    for (argName, argDescription) in args do
+                        w.Write argName
+                        w.Write argDescription
 
             | PackageDescription d ->
                 w.Write "PackageDescription"
@@ -180,6 +201,21 @@ module InteropServer =
                         let b = r.ReadString()
                         a, b)
                 FunctionDescriptions arr
+
+            | "FunctionDocumentation" ->
+                let n = r.ReadInt32()
+                let arr =
+                    Array.init n (fun _ ->
+                        let name = r.ReadString()
+                        let title = r.ReadString()
+                        let argCount = r.ReadInt32()
+                        let args =
+                            Array.init argCount (fun _ ->
+                                let argName = r.ReadString()
+                                let argDescription = r.ReadString()
+                                argName, argDescription)
+                        name, title, args)
+                FunctionDocumentation arr
 
             | "PackageDescription" ->
                 PackageDescription (r.ReadString())

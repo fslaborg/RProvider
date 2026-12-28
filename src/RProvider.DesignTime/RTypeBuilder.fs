@@ -15,11 +15,17 @@ module internal RTypeBuilder =
     /// them safe for use as .NET type names.
     let makeSafeName (name: string) = name.Replace("_", "__").Replace(".", "_")
 
+    type FunctionDocumentation =
+        {
+            Title : string
+            Parameters : Map<string, string>
+        }
+
     type PackageMetadata =
         {
             Load : Lazy<unit>
             Bindings : Lazy<(string * string)[]>
-            Titles : Lazy<Map<string,string>>
+            Documentation : Lazy<Map<string, FunctionDocumentation>>
             XmlDoc : Lazy<string>
         }
 
@@ -36,10 +42,14 @@ module internal RTypeBuilder =
                 Bindings = lazy (
                         LogFile.logf "[DesignTime] Getting bindings for: %s" package
                         server.Call <| ServerRequest.GetBindings package)
-                Titles = lazy (
-                    LogFile.logf "[DesignTime] Getting titles for: %s" package
-                    server.Call<(string * string)[]> (ServerRequest.GetFunctionDescriptions package)
-                    |> Map.ofSeq
+                Documentation = lazy (
+                    LogFile.logf "[DesignTime] Getting documentation for: %s" package
+                    server.Call<(string * string * (string * string)[])[]> (ServerRequest.GetFunctionDocumentation package)
+                    |> Array.map (fun (name, title, parameters) ->
+                        name,
+                        { Title = title
+                          Parameters = parameters |> Map.ofArray })
+                    |> Map.ofArray
                 )
                 XmlDoc = lazy (
                     LogFile.logf "[DesignTime] Getting XML docs for: %s" package
@@ -79,15 +89,17 @@ module internal RTypeBuilder =
                             // We get the function descriptions for R the first time they are needed
                             let md = getPackageMetadata RInteropClient.server.Value package
                             let bindings = md.Bindings.Force()
-                            let titles = md.Titles.Force()
+                            let documentation = md.Documentation.Force()
                             LogFile.logf "Bindings were %A" bindings
-                            LogFile.logf "Titles were %A" titles
+                            LogFile.logf "Documentation loaded for %d functions" documentation.Count
 
                             for name, serializedRVal in bindings do
                                 let memberName = makeSafeName name
 
                                 match deserializeRValue serializedRVal with
                                 | RValue.Function (paramList, hasVarArgs) ->
+                                    let rawParamList = paramList
+
                                     let paramList =
                                         [ 
                                             for p in paramList ->
@@ -101,6 +113,52 @@ module internal RTypeBuilder =
                                                         optionalValue = null,
                                                         IsParamArray = true
                                                     ) ]
+
+                                    let functionDocumentation = documentation.TryFind name
+
+                                    let parameterDocs =
+                                        match functionDocumentation with
+                                        | Some docs ->
+                                            let named =
+                                                rawParamList
+                                                |> List.choose (fun rawName ->
+                                                    match docs.Parameters.TryFind rawName with
+                                                    | Some description when not (System.String.IsNullOrWhiteSpace description) ->
+                                                        Some(makeSafeName rawName, description)
+                                                    | _ -> None)
+                                                |> Map.ofList
+
+                                            if hasVarArgs then
+                                                match docs.Parameters.TryFind "..." with
+                                                | Some description when not (System.String.IsNullOrWhiteSpace description) ->
+                                                    named.Add("paramArray", description)
+                                                | _ -> named
+                                            else
+                                                named
+                                        | None -> Map.empty
+
+                                    let addDoc (parameterNames: string list) () =
+                                        let summary =
+                                            match functionDocumentation with
+                                            | Some docs when not (System.String.IsNullOrWhiteSpace docs.Title) -> docs.Title
+                                            | _ -> "No documentation available"
+
+                                        let paramTags =
+                                            parameterNames
+                                            |> List.choose (fun parameterName ->
+                                                match parameterDocs.TryFind parameterName with
+                                                | Some description ->
+                                                    Some(
+                                                        sprintf
+                                                            "<param name=\"%s\">%s</param>"
+                                                            (System.Security.SecurityElement.Escape parameterName)
+                                                            (System.Security.SecurityElement.Escape description)
+                                                    )
+                                                | None -> None)
+
+                                        String.concat
+                                            "\n"
+                                            (sprintf "<summary>%s</summary>" (System.Security.SecurityElement.Escape summary) :: paramTags)
 
                                     let paramCount = paramList.Length
                                     let pm =
@@ -173,12 +231,7 @@ module internal RTypeBuilder =
                                                                 %%emptyVarArgs @@>
                                         )
                                     
-                                    let addDoc () =
-                                        match titles.TryFind name with
-                                        | Some docs -> docs
-                                        | None -> "No documentation available"
-                                    
-                                    pm.AddXmlDocDelayed addDoc
+                                    pm.AddXmlDocDelayed (addDoc (paramList |> List.map (fun p -> p.Name)))
 
                                     yield pm :> MemberInfo                                        
 
@@ -209,7 +262,7 @@ module internal RTypeBuilder =
                                                 let varArgs : obj[] = [||]
                                                 let globEnv = RProvider.Runtime.IRInteropRuntime.globalEnvironment()
                                                 RProvider.Runtime.IRInteropRuntime.callFuncByName globEnv package name namedArgs varArgs @@> )
-                                    pdm.AddXmlDocDelayed addDoc
+                                    pdm.AddXmlDocDelayed (addDoc [ "paramsByName" ])
 
                                     yield pdm :> MemberInfo
 
@@ -231,7 +284,7 @@ module internal RTypeBuilder =
                                                 let globEnv = RProvider.Runtime.IRInteropRuntime.globalEnvironment()
                                                 RProvider.Runtime.IRInteropRuntime.callFuncByName globEnv package name namedArgs varArgs @@> )
                                                 
-                                    plm.AddXmlDocDelayed addDoc
+                                    plm.AddXmlDocDelayed (addDoc [ "paramsByName" ])
                                     yield plm :> MemberInfo
 
                                 | RValue.Value ->

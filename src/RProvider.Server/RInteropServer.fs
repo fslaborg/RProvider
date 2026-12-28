@@ -93,6 +93,9 @@ type RInteropServer() =
         member __.GetFunctionDescriptions(package: string) =
             EventLoop.runServerCommandSafe <| fun () -> getFunctionDescriptions package
 
+        member __.GetFunctionDocumentation(package: string) =
+            EventLoop.runServerCommandSafe <| fun () -> getFunctionDocumentation package
+
         member __.GetPackageDescription package =
             EventLoop.runServerCommandSafe <| fun () -> getPackageDescription package
 
