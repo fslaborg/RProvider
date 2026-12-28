@@ -56,6 +56,15 @@ Note that you can set the version of RProvider to use (for reproducability) by c
 
 RProvider is distributed as a [NuGet package](https://nuget.org/packages/RProvider/), which can be used from an F# script or F# projects. See the [documentation](https://fslab.org/RProvider/) for more detailed information.
 
+## Citation
+
+If you use RProvider in academic work, please cite it using the metadata in [CITATION.cff](CITATION.cff) (also available from the "Cite this repository" button on GitHub). Releases are archived on Zenodo:
+
+- Concept DOI (all versions): https://doi.org/10.5281/zenodo.21964391
+- Version 3.0.0 DOI: https://doi.org/10.5281/zenodo.21964392
+
+The authors list in CITATION.cff is opt-in. Contributors who wish to be named in academic citations can add themselves as described in [CONTRIBUTING.md](CONTRIBUTING.md#citation-and-authorship).
+
 ## Developing
 
 Install the requirements listed in the above section. To build and test:

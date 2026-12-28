@@ -9,6 +9,7 @@ title: "RProvider: An F# Type Provider for R"
 version: "3.0.0"
 date-released: "2026-05-15"
 url: "https://github.com/fslaborg/RProvider"
+license: "BSD-2-Clause"
 identifiers:
   - description: Archive of all versions of RProvider
     type: doi

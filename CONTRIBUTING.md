@@ -56,6 +56,22 @@ Please bear in mind the following:
 * We need all tests to pass. Your fork should build and run all tests successfully using FAKE; use the `dotnet fake run` command to test this.
 * We only use GitHub to manage issues. Make any notes or discussion on the relevant issue.
 
+# Citation and authorship
+
+Releases of RProvider are archived on Zenodo with a DOI, and [CITATION.cff](CITATION.cff) in the repository root is the single source for citation metadata. GitHub uses it for the "Cite this repository" button, and Zenodo reads it when archiving a release. Do not add a `.zenodo.json` file alongside it: Zenodo ignores `CITATION.cff` when both files are present, so the two could drift apart.
+
+Being listed as an author in academic citations is opt-in. The file currently contains a catch-all "RProvider contributors" entry plus the contributors who have asked to be named. Please only add yourself, and do not add anyone else on their behalf.
+
+If you have contributed and wish to be listed, add an entry to the `authors` list in `CITATION.cff`, for example:
+
+```yaml
+  - family-names: "Example"
+    given-names: "Jane Q."
+    orcid: "https://orcid.org/0000-0000-0000-0000"
+```
+
+`orcid` is optional. Use the name as you wish it to appear in citations. Keep the catch-all entry in place so that contributors who have not opted in are still credited collectively.
+
 # How to report a bug
 If you find a security vulnerability, do NOT open an issue. Send a private message to one of the maintainers listed in README.md instead.
 
