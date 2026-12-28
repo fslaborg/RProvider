@@ -62,6 +62,7 @@ module RInteropClient =
                 | UnitResult -> Unchecked.defaultof<'T>
                 | Bindings b -> b :> obj :?> 'T
                 | FunctionDescriptions f -> f :> obj :?> 'T
+                | FunctionDocumentation f -> f :> obj :?> 'T
                 | PackageDescription d -> d :> obj :?> 'T
                 | RDataSymbols syms -> syms :> obj :?> 'T
                 | ServerError msg -> failwith msg

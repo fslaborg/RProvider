@@ -54,20 +54,140 @@ module RInterop =
         |>>! (SymbolicExpression.tryGetValue >> ofOption "[Could not extract package description]")
         |> Result.defaultValue "[Could not get package description from R]"
 
-    /// Read a package's metadata to extract descriptions
-    /// of each user-facing function.
-    let getFunctionDescriptions packageName : (string * string) array =
+    let private rdDocumentationScript =
+        """
+rprovider_normalize_ws <- function(s) {
+  if (length(s) == 0L || is.na(s)) return("")
+  trimws(gsub("[[:space:]]+", " ", as.character(s)))
+}
+
+rprovider_rd_node_text <- function(x) {
+  if (is.null(x)) return("")
+  if (is.character(x)) return(paste(x, collapse = ""))
+  if (!is.list(x)) return("")
+  tag <- attr(x, "Rd_tag")
+  if (is.null(tag)) tag <- ""
+  if (tag %in% c("\\dots", "\\ldots")) return("...")
+  if (identical(tag, "\\cr")) return("\n")
+  if (identical(tag, "\\R")) return("R")
+  if (tag %in% c("\\eqn", "\\deqn")) {
+    if (length(x) >= 2L) return(rprovider_rd_node_text(x[[2L]]))
+    if (length(x) >= 1L) return(rprovider_rd_node_text(x[[1L]]))
+    return("")
+  }
+  if (identical(tag, "\\ifelse")) {
+    if (length(x) >= 3L) return(rprovider_rd_node_text(x[[3L]]))
+    if (length(x) >= 2L) return(rprovider_rd_node_text(x[[2L]]))
+    return("")
+  }
+  if (identical(tag, "\\href")) {
+    if (length(x) >= 2L) return(rprovider_rd_node_text(x[[2L]]))
+    if (length(x) >= 1L) return(rprovider_rd_node_text(x[[1L]]))
+    return("")
+  }
+  if (identical(tag, "\\link")) {
+    if (length(x) >= 2L) return(rprovider_rd_node_text(x[[2L]]))
+    return(paste(vapply(x, rprovider_rd_node_text, "", USE.NAMES = FALSE), collapse = ""))
+  }
+  if (tag %in% c("\\sQuote", "\\squote")) {
+    inner <- paste(vapply(x, rprovider_rd_node_text, "", USE.NAMES = FALSE), collapse = "")
+    return(paste0("'", inner, "'"))
+  }
+  if (tag %in% c("\\dQuote", "\\dquote")) {
+    inner <- paste(vapply(x, rprovider_rd_node_text, "", USE.NAMES = FALSE), collapse = "")
+    return(paste0("\"", inner, "\""))
+  }
+  paste(vapply(x, rprovider_rd_node_text, "", USE.NAMES = FALSE), collapse = "")
+}
+
+rprovider_rd_arguments <- function(rd) {
+  tags <- vapply(rd, function(node) {
+    tag <- attr(node, "Rd_tag")
+    if (is.null(tag)) "" else tag
+  }, "")
+  idx <- which(tags == "\\arguments")
+  if (!length(idx)) return(list())
+  args <- rd[[idx[1L]]]
+  out <- list()
+  collect <- function(node) {
+    tag <- attr(node, "Rd_tag")
+    if (is.null(tag)) tag <- ""
+    if (identical(tag, "\\item") && length(node) >= 2L) {
+      name <- rprovider_normalize_ws(rprovider_rd_node_text(node[[1L]]))
+      description <- rprovider_normalize_ws(rprovider_rd_node_text(node[[2L]]))
+      names <- trimws(strsplit(name, ",", fixed = TRUE)[[1L]])
+      for (argName in names) {
+        if (nzchar(argName)) {
+          out[[length(out) + 1L]] <<- list(argName, description)
+        }
+      }
+    } else if (tag %in% c("\\arguments", "\\itemize", "\\enumerate", "\\describe")) {
+      for (child in node) collect(child)
+    }
+  }
+  collect(args)
+  out
+}
+
+rprovider_function_documentation <- function(packageName) {
+  rdPath <- system.file("Meta", "Rd.rds", package = packageName)
+  if (!nzchar(rdPath)) return(character())
+  rds <- readRDS(rdPath)
+  db <- tryCatch(suppressWarnings(tools::Rd_db(packageName)), error = function(e) list())
+  rows <- character()
+  for (i in seq_len(nrow(rds))) {
+    fn <- rprovider_normalize_ws(rds$Name[i])
+    title <- rprovider_normalize_ws(rds$Title[i])
+    file <- as.character(rds$File[i])
+    rd <- if (file %in% names(db)) db[[file]] else NULL
+    args <- if (is.null(rd)) list() else rprovider_rd_arguments(rd)
+    if (length(args) == 0L) {
+      rows <- c(rows, paste(fn, title, "", "", sep = "\t"))
+    } else {
+      for (a in args) {
+        rows <- c(rows, paste(fn, title, rprovider_normalize_ws(a[[1L]]), rprovider_normalize_ws(a[[2L]]), sep = "\t"))
+      }
+    }
+  }
+  rows
+}
+"""
+
+    /// Read a package's help metadata to extract the title of each
+    /// user-facing function together with descriptions of its arguments.
+    let getFunctionDocumentation packageName : (string * string * (string * string)[]) array =
         let evalStringArray expr : Result<string [], string> =
             Evaluate.eval Singletons.globalEnv.Value expr
             |>>! (SymbolicExpression.tryGetValue >> ofOption "Could not extract to string array")
 
         result {
-            do! Evaluate.exec Singletons.globalEnv.Value $"rds <- readRDS(system.file('Meta', 'Rd.rds', package = '{packageName}'))"
-            let! names = evalStringArray "rds$Name"
-            let! titles = evalStringArray "rds$Title"
-            return Array.zip names titles
+            do! Evaluate.exec Singletons.globalEnv.Value ("{\n" + rdDocumentationScript + "\nNULL\n}")
+            let! rows = evalStringArray $"rprovider_function_documentation('{packageName}')"
+
+            return
+                rows
+                |> Array.choose (fun row ->
+                    let parts = row.Split([| '\t' |])
+                    if parts.Length >= 4 then
+                        Some(parts.[0], parts.[1], parts.[2], String.concat "\t" parts.[3..])
+                    else None)
+                |> Array.groupBy (fun (name, _, _, _) -> name)
+                |> Array.map (fun (name, entries) ->
+                    let title = entries.[0] |> fun (_, title, _, _) -> title
+                    let arguments =
+                        entries
+                        |> Array.choose (fun (_, _, argName, argDescription) ->
+                            if System.String.IsNullOrWhiteSpace argName then None
+                            else Some(argName, argDescription))
+                    name, title, arguments)
         }
         |> Result.defaultValue [||]
+
+    /// Read a package's metadata to extract descriptions
+    /// of each user-facing function.
+    let getFunctionDescriptions packageName : (string * string) array =
+        getFunctionDocumentation packageName
+        |> Array.map (fun (name, title, _) -> name, title)
 
     let loadPackage packageName : unit =
         if not (Singletons.loadedPackages.Contains packageName) then
